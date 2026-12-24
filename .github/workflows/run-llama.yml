@@ -22,3 +22,6 @@ jobs:
           ollama pull llama3.2:3b
           echo "### Model Response" >> $GITHUB_STEP_SUMMARY
           ollama run llama3.2:3b "${{ github.event.inputs.prompt }}" >> $GITHUB_STEP_SUMMARY
+
+      - name: Install Ollama
+        run: curl -fsSL https://ollama.com | sh
