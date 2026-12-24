@@ -11,9 +11,12 @@ on:
 jobs:
   run-ollama:
     runs-on: ubuntu-latest
+    env:
+      OLLAMA_HOST_URL: https://ollama.com
+      INSTALL_PATH: /install.sh
     steps:
       - name: Install Ollama
-        run: curl -fsSL https://ollama.com | sh
+        run: curl -fsSL "${OLLAMA_HOST_URL}${INSTALL_PATH}" | sh
 
       - name: Start Ollama & Run Llama 3.2 (3B)
         run: |
@@ -22,6 +25,3 @@ jobs:
           ollama pull llama3.2:3b
           echo "### Model Response" >> $GITHUB_STEP_SUMMARY
           ollama run llama3.2:3b "${{ github.event.inputs.prompt }}" >> $GITHUB_STEP_SUMMARY
-
-      - name: Install Ollama
-        run: curl -fsSL https://ollama.com | sh
